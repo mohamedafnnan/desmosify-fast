@@ -57,18 +57,17 @@
           </section>
 
           <section class="card step-card" aria-labelledby="look-heading">
-            <div class="section-heading"><span class="step-number">2</span><div><p class="section-kicker">MAKE IT YOURS</p><h2 id="look-heading">Choose the look</h2><p class="section-help">The blue sliders change the drawing. Your starting choices are ready to go.</p></div></div>
+            <div class="section-heading"><span class="step-number">2</span><div><p class="section-kicker">MAKE IT YOURS</p><h2 id="look-heading">Choose the look</h2><p class="section-help">The starting choices work well. Change them only if you want a different look.</p></div></div>
             <div class="preset-block video-preset-block">
-              <label class="setting" for="videoPreset"><span class="setting-title">Video quality preset</span><select id="videoPreset" aria-describedby="videoPresetHelp" disabled><option value="fidelity">Preserve detail — original size</option><option value="balanced">Balanced — up to 720p</option><option value="clean">Cleaner lines — fewer details</option><option value="custom">My own settings</option></select></label>
+              <label class="setting" for="videoPreset"><span class="setting-title">Video style</span><select id="videoPreset" aria-describedby="videoPresetHelp" disabled><option value="fidelity">Most detail</option><option value="balanced">Balanced (recommended)</option><option value="clean">Cleaner — fewer lines</option><option value="custom">My own</option></select></label>
               <p id="videoPresetHelp" class="help" role="status" aria-live="polite">Choose a video first to use a video quality preset.</p>
             </div>
             <div class="setting-grid">
               <label class="setting"><span class="setting-title">Video size</span><select id="size" aria-describedby="size-help"><option value="source">Keep the video size</option></select><span id="size-help" class="help">The finished video’s height. Bigger can look sharper, but takes longer to make.</span></label>
-              <label class="setting"><span class="setting-title">Find tiny lines</span><span class="range-line"><input id="detail" type="range" value="1" min="0.25" max="2" step="0.25" aria-describedby="detail-help" /><output id="detailValue" class="range-value" for="detail">1×</output></span><span id="detail-help" class="help">Move right to preserve smaller shapes. At 1.5× or 2×, processing takes longer and needs more memory.</span></label>
-              <label class="setting setting-wide"><span class="setting-title">Keep more or fewer lines</span><span class="range-line"><input id="cutoff" type="range" value="0.05" min="0" max="1" step="0.05" aria-describedby="cutoff-help" /><output id="cutoffValue" class="range-value" for="cutoff">0.05</output></span><span class="range-ends"><span>More lines</span><span>Fewer, stronger lines</span></span><span id="cutoff-help" class="help">Move right to remove faint details if your drawing looks too busy.</span></label>
+                            <label class="setting setting-wide"><span class="setting-title">Keep more or fewer lines</span><span class="range-line"><input id="cutoff" type="range" value="0.05" min="0" max="1" step="0.05" aria-describedby="cutoff-help" /><output id="cutoffValue" class="range-value" for="cutoff">0.05</output></span><span class="range-ends"><span>More lines</span><span>Fewer, stronger lines</span></span><span id="cutoff-help" class="help">Move right to remove faint details if your drawing looks too busy.</span></label>
             </div>
             <div class="toggle-grid">
-              <label class="toggle-card"><input id="smooth" type="checkbox" checked /><span class="switch-look" aria-hidden="true"></span><span><strong>Smooth the lines</strong><small>Softens little jagged edges.</small></span></label>
+              <label class="toggle-card audio-option is-unavailable"><input id="audio" type="checkbox" checked disabled /><span class="switch-look" aria-hidden="true"></span><span><strong>Keep the video's sound</strong><small id="audioHelp">Choose a video first to check for sound.</small></span></label>
               <label class="toggle-card"><input id="grid" type="checkbox" checked /><span class="switch-look" aria-hidden="true"></span><span><strong>Show the graph-paper grid</strong><small>Adds the Desmos-style grid behind the drawing.</small></span></label>
             </div>
 
@@ -78,17 +77,18 @@
             </div>
 
             <details class="advanced-settings">
-              <summary><span>More video settings</span><span class="summary-note">Optional — the starting choices are fine</span></summary>
+              <summary><span>Advanced video settings</span><span class="summary-note">Optional</span></summary>
               <div class="setting-grid advanced-grid">
+                <label class="setting"><span class="setting-title">Find tiny lines</span><span class="range-line"><input id="detail" type="range" value="1" min="0.25" max="2" step="0.25" aria-describedby="detail-help" /><output id="detailValue" class="range-value" for="detail">1×</output></span><span id="detail-help" class="help">Move right to preserve smaller shapes. At 1.5× or 2×, processing takes longer and needs more memory.</span></label>
                 <label class="setting"><span class="setting-title">Line thickness</span><input id="lineWidth" type="number" value="3" min="1" max="24" step="1" /><span class="help">Use a bigger number for thicker drawn lines.</span></label>
                 <label class="setting"><span class="setting-title">Workers at once</span><input id="threads" type="number" min="1" max="32" step="1" /><span class="help">Workers share the job. More can be faster, but use more of your computer.</span></label>
               </div>
               <div class="toggle-grid advanced-toggles">
+                <label class="toggle-card"><input id="smooth" type="checkbox" checked /><span class="switch-look" aria-hidden="true"></span><span><strong>Smooth the lines</strong><small>Softens little jagged edges.</small></span></label>
                 <label class="toggle-card"><input id="dedup" type="checkbox" checked /><span class="switch-look" aria-hidden="true"></span><span><strong>Skip almost-the-same pictures</strong><small>Faster, but can hide small movement. Turn it off for fast animation or the closest frame-by-frame match.</small></span></label>
                 <label class="toggle-card"><input id="preserveLines" type="checkbox" /><span class="switch-look" aria-hidden="true"></span><span><strong>Keep tiny outlines</strong><small>Preserves short lines and small loops. It helps detail, but busy backgrounds may become noisier.</small></span></label>
                 <label class="toggle-card"><input id="vfr" type="checkbox" /><span class="switch-look" aria-hidden="true"></span><span><strong>Join still moments</strong><small>Can make a smaller video. Some editing apps prefer even timing.</small></span></label>
-                <label class="toggle-card audio-option is-unavailable"><input id="audio" type="checkbox" checked disabled /><span class="switch-look" aria-hidden="true"></span><span><strong>Keep the video's sound</strong><small id="audioHelp">Choose a video first to check for sound.</small></span></label>
-              </div>
+                              </div>
             </details>
           </section>
 
@@ -99,10 +99,10 @@
               <article class="output-choice output-choice-desmos">
                 <div class="choice-symbol desmos-symbol" aria-hidden="true">ƒ</div><div class="choice-copy"><h3>A Desmos drawing</h3><p>Make formulas, open Desmos with one click, or create a share link.</p></div><button id="convert" class="button-secondary" type="button" disabled>Make Desmos formulas</button>
                 <div class="preset-block desmos-preset-block">
-                  <label class="setting" for="desmosPreset"><span class="setting-title">Desmos drawing preset</span><select id="desmosPreset" aria-describedby="desmosPresetHelp"><option value="balanced">Balanced — a short clip to try</option><option value="smooth">Smoother — use the whole clip</option><option value="ultra">Most detail — every source picture</option><option value="custom">My own settings</option></select></label>
+                  <label class="setting" for="desmosPreset"><span class="setting-title">Desmos size</span><select id="desmosPreset" aria-describedby="desmosPresetHelp"><option value="balanced">Short clip (about 5 seconds)</option><option value="smooth">Whole video</option><option value="ultra">Sharpest — every picture</option><option value="custom">My own</option></select></label>
                   <p id="desmosPresetHelp" class="help" role="status" aria-live="polite">Uses up to 40 pictures (about 5 seconds), 200 pixels wide. A good first choice that balances detail and size.</p>
                 </div>
-                <details class="export-settings"><summary><span>More Desmos settings</span><span class="summary-note">Optional</span></summary><p class="help">These only change your Desmos drawing. The starting choices are ready to try.</p>
+                <details class="export-settings"><summary><span>Advanced Desmos settings</span><span class="summary-note">Optional</span></summary><p class="help">These only change your Desmos drawing. The starting choices are ready to try.</p>
                   <div class="setting-grid export-grid">
                     <label class="setting"><span class="setting-title">Pictures in the moving drawing</span><input id="frames" type="number" value="40" min="1" /><span class="help">The most pictures to use. Ultra sets this to the source-reported count; asking for more cannot create new source frames.</span></label>
                     <label class="setting"><span class="setting-title">Pictures each second (FPS)</span><input id="fps" type="number" value="8" min="1" step="any" /><span class="help">Higher can look smoother, but uses more room in Desmos.</span></label>

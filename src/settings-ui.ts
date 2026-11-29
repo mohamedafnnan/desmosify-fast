@@ -18,7 +18,7 @@ const DESMOS_PRESET_TEXT: Record<DesmosPreset, string> = {
   balanced: 'Uses up to 40 pictures (about 5 seconds), 400 pixels wide. A good first choice that balances detail and formula size.',
   smooth: 'Uses the whole clip, sampling up to 8 pictures each second and drawing up to 640 pixels wide. Skipping some pictures makes a smaller formula that may play more smoothly.',
   ultra: 'Uses every picture the video reports and its full width. This keeps the most detail, but can make a very large formula that takes longer to make and play. Videos with changing frame speed are sampled at even times.',
-  custom: 'Your own Desmos settings. Change the numbers in More Desmos settings to fine-tune them.',
+  custom: 'Your own Desmos settings. Change the numbers in Advanced Desmos settings to fine-tune them.',
 };
 const VIDEO_VALUES: Record<Exclude<VideoPreset, 'custom'>, { size: string; detail: string; cutoff: string; smooth: boolean; dedup: boolean; preserveLines: boolean; target?: number }> = {
   fidelity: { size: 'source', detail: '1.5', cutoff: '0.05', smooth: true, dedup: false, preserveLines: true },
