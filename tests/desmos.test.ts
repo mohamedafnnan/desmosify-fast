@@ -30,5 +30,5 @@ test('long Desmos clips use bounded lists and a shared full-length frame slider'
   const secondChunkShape = lines.find((line) => line.includes('\\left\\{41\\le f\\le 80\\right\\}'));
   assert.ok(firstChunkShape?.includes('X_{1}\\left['));
   assert.ok(secondChunkShape?.includes('X_{2}\\left['));
-  assert.ok(secondChunkShape?.includes('\\left(f-40\\right)'));
+  assert.ok(secondChunkShape?.includes('\\left(f-41\\right)'));
 });

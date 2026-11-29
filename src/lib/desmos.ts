@@ -195,13 +195,12 @@ export function clipExpressions(frames: Float32Array[], opts: ClipOptions): { li
       else if (line.startsWith('Y=')) lines.push(`${yName}${line.slice(1)}`);
       else if (line.startsWith('f=') || line.startsWith('K=')) continue;
       else {
-        const globalFrameOffset = start;
         const activeRange = `\\left\\{${start + 1}\\le f\\le ${end}\\right\\}`;
         lines.push(
           line
             .replaceAll('X\\left[', `${xName}\\left[`)
             .replaceAll('Y\\left[', `${yName}\\left[`)
-            .replaceAll('\\left(f-1\\right)', `\\left(f-${globalFrameOffset}\\right)`) + activeRange,
+            .replaceAll('\\left(f-1\\right)', `\\left(f-${start + 1}\\right)`) + activeRange,
         );
       }
     }
