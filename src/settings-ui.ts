@@ -5,8 +5,8 @@ import type { SourceInfo } from './lib/types.ts';
 type VideoPreset = 'fidelity' | 'balanced' | 'clean' | 'custom';
 type DesmosPreset = 'balanced' | 'smooth' | 'ultra' | 'custom';
 
-const STORAGE_KEY = 'desmosify-fast.settings.v2';
-const IDS = ['size', 'detail', 'lineWidth', 'threads', 'cutoff', 'curveTolerance', 'smooth', 'grid', 'dedup', 'preserveLines', 'vfr', 'audio', 'frames', 'fps', 'width', 'budget', 'slots', 'videoPreset', 'desmosPreset'] as const;
+const STORAGE_KEY = 'desmosify-fast.settings.v3';
+const IDS = ['size', 'detail', 'lineWidth', 'threads', 'cutoff', 'curveTolerance', 'smooth', 'grid', 'dedup', 'preserveLines', 'vfr', 'audio', 'frames', 'fps', 'width', 'budget', 'slots', 'ppf', 'videoPreset', 'desmosPreset'] as const;
 const RANGE_IDS = ['detail', 'cutoff', 'curveTolerance'] as const;
 const VIDEO_PRESET_TEXT: Record<VideoPreset, string> = {
   fidelity: 'Keeps the original size, looks harder for small lines, keeps short outlines, and does not reuse nearby frames. This is the closest structural match, but it is the slowest.',
@@ -25,10 +25,10 @@ const VIDEO_VALUES: Record<Exclude<VideoPreset, 'custom'>, { size: string; detai
   balanced: { size: '720', detail: '1', cutoff: '0.05', smooth: true, dedup: true, preserveLines: false, target: 720 },
   clean: { size: '720', detail: '0.75', cutoff: '0.18', smooth: true, dedup: true, preserveLines: false, target: 720 },
 };
-const DESMOS_VALUES: Record<Exclude<DesmosPreset, 'custom'>, { frames: string; fps: string; width: string; budget: string; slots: string; curveTolerance: string }> = {
-  balanced: { frames: '40', fps: '8', width: '400', budget: '9000', slots: '96', curveTolerance: '0.3' },
-  smooth: { frames: '720', fps: '8', width: '640', budget: '9000', slots: '96', curveTolerance: '0.3' },
-  ultra: { frames: '1', fps: '8', width: '640', budget: '9800', slots: '128', curveTolerance: '0.3' },
+const DESMOS_VALUES: Record<Exclude<DesmosPreset, 'custom'>, { frames: string; fps: string; width: string; budget: string; slots: string; ppf: string; curveTolerance: string }> = {
+  balanced: { frames: '40', fps: '8', width: '400', budget: '9000', slots: '96', ppf: '1500', curveTolerance: '0.3' },
+  smooth: { frames: '720', fps: '8', width: '640', budget: '9000', slots: '96', ppf: '1200', curveTolerance: '0.3' },
+  ultra: { frames: '1', fps: '8', width: '640', budget: '9800', slots: '128', ppf: '3000', curveTolerance: '0.3' },
 };
 
 function element<T extends HTMLElement>(id: string): T {
@@ -264,7 +264,7 @@ export function initializeSettingsUI() {
         scheduleSave();
       });
       control.addEventListener('change', () => scheduleSave());
-    } else if (['frames', 'fps', 'width', 'budget', 'slots'].includes(id)) {
+    } else if (['frames', 'fps', 'width', 'budget', 'slots', 'ppf'].includes(id)) {
       control.addEventListener('input', () => {
         desmosPreset.value = 'custom';
         showDesmosHelp();

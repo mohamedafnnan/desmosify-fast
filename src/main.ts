@@ -411,9 +411,9 @@ function refreshExport() {
   let text: string;
   let note = '';
   if (mode === 'clip') {
-    const key = `clip|${clipSerial}|${num('budget')}|${num('slots')}|${clip.frames.length}|${clip.traceW}`;
+    const key = `clip|${clipSerial}|${num('budget')}|${num('slots')}|${num('ppf')}|${clip.frames.length}|${clip.traceW}`;
     if (exportCache?.key !== key) {
-      const { lines, dropped } = clipExpressions(clip.frames, { budget: num('budget'), maxSlots: num('slots') });
+      const { lines, dropped } = clipExpressions(clip.frames, { budget: num('budget'), maxSlots: num('slots'), pointsPerFrame: num('ppf') });
       exportCache = {
         key,
         text: lines.join('\n'),

@@ -93,7 +93,7 @@ type Line = { points: Pt[]; length: number };
 const MIN_SLOT = 4;
 const BASE_STEP = 0.8;
 
-export type ClipOptions = { budget: number; maxSlots: number; framesPerChunk?: number };
+export type ClipOptions = { budget: number; maxSlots: number; framesPerChunk?: number; pointsPerFrame?: number };
 
 /** Pack a clip into X / Y lists with one slot per contour rank; animate by sliding `f` from 1 to K. */
 function packClipChunk(frames: Float32Array[], opts: ClipOptions): { lines: string[]; dropped: number } {
@@ -183,7 +183,7 @@ function packClipChunk(frames: Float32Array[], opts: ClipOptions): { lines: stri
 export function clipExpressions(frames: Float32Array[], opts: ClipOptions): { lines: string[]; dropped: number } {
   const perChunk =
     opts.framesPerChunk ??
-    Math.min(MAX_FRAMES_PER_DESMOS_CHUNK, Math.max(1, Math.floor(Math.min(LIST_LIMIT, opts.budget) / TARGET_POINTS_PER_FRAME)));
+    Math.min(MAX_FRAMES_PER_DESMOS_CHUNK, Math.max(1, Math.floor(Math.min(LIST_LIMIT, opts.budget) / Math.max(100, opts.pointsPerFrame ?? TARGET_POINTS_PER_FRAME))));
   if (frames.length <= perChunk) return packClipChunk(frames, opts);
 
   const chunkCount = Math.ceil(frames.length / perChunk);
