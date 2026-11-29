@@ -5,7 +5,7 @@ import type { SourceInfo } from './lib/types.ts';
 type VideoPreset = 'fidelity' | 'balanced' | 'clean' | 'custom';
 type DesmosPreset = 'balanced' | 'smooth' | 'ultra' | 'custom';
 
-const STORAGE_KEY = 'desmosify-fast.settings.v1';
+const STORAGE_KEY = 'desmosify-fast.settings.v2';
 const IDS = ['size', 'detail', 'lineWidth', 'threads', 'cutoff', 'curveTolerance', 'smooth', 'grid', 'dedup', 'preserveLines', 'vfr', 'audio', 'frames', 'fps', 'width', 'budget', 'slots', 'videoPreset', 'desmosPreset'] as const;
 const RANGE_IDS = ['detail', 'cutoff', 'curveTolerance'] as const;
 const VIDEO_PRESET_TEXT: Record<VideoPreset, string> = {
@@ -15,20 +15,20 @@ const VIDEO_PRESET_TEXT: Record<VideoPreset, string> = {
   custom: 'Your own video settings. Change the size or sliders to make a different look.',
 };
 const DESMOS_PRESET_TEXT: Record<DesmosPreset, string> = {
-  balanced: 'Uses up to 40 pictures (about 5 seconds), 200 pixels wide. A good first choice that balances detail and formula size.',
+  balanced: 'Uses up to 40 pictures (about 5 seconds), 400 pixels wide. A good first choice that balances detail and formula size.',
   smooth: 'Uses the whole clip, sampling up to 8 pictures each second and drawing up to 640 pixels wide. Skipping some pictures makes a smaller formula that may play more smoothly.',
   ultra: 'Uses every picture the video reports and its full width. This keeps the most detail, but can make a very large formula that takes longer to make and play. Videos with changing frame speed are sampled at even times.',
   custom: 'Your own Desmos settings. Change the numbers in More Desmos settings to fine-tune them.',
 };
 const VIDEO_VALUES: Record<Exclude<VideoPreset, 'custom'>, { size: string; detail: string; cutoff: string; smooth: boolean; dedup: boolean; preserveLines: boolean; target?: number }> = {
   fidelity: { size: 'source', detail: '1.5', cutoff: '0.05', smooth: true, dedup: false, preserveLines: true },
-  balanced: { size: '720', detail: '1', cutoff: '0.10', smooth: true, dedup: true, preserveLines: false, target: 720 },
+  balanced: { size: '720', detail: '1', cutoff: '0.05', smooth: true, dedup: true, preserveLines: false, target: 720 },
   clean: { size: '720', detail: '0.75', cutoff: '0.18', smooth: true, dedup: true, preserveLines: false, target: 720 },
 };
 const DESMOS_VALUES: Record<Exclude<DesmosPreset, 'custom'>, { frames: string; fps: string; width: string; budget: string; slots: string; curveTolerance: string }> = {
-  balanced: { frames: '40', fps: '8', width: '200', budget: '9000', slots: '48', curveTolerance: '0.6' },
-  smooth: { frames: '720', fps: '8', width: '640', budget: '9000', slots: '48', curveTolerance: '0.6' },
-  ultra: { frames: '1', fps: '8', width: '640', budget: '9800', slots: '128', curveTolerance: '0.6' },
+  balanced: { frames: '40', fps: '8', width: '400', budget: '9000', slots: '96', curveTolerance: '0.3' },
+  smooth: { frames: '720', fps: '8', width: '640', budget: '9000', slots: '96', curveTolerance: '0.3' },
+  ultra: { frames: '1', fps: '8', width: '640', budget: '9800', slots: '128', curveTolerance: '0.3' },
 };
 
 function element<T extends HTMLElement>(id: string): T {
