@@ -14,7 +14,7 @@ function simpleFrame(): Float32Array {
 
 test('long Desmos clips use bounded lists and a shared full-length frame slider', () => {
   const frameCount = 2700;
-  const { lines } = clipExpressions(Array.from({ length: frameCount }, simpleFrame), { budget: 9800, maxSlots: 128 });
+  const { lines } = clipExpressions(Array.from({ length: frameCount }, simpleFrame), { budget: 9800, maxSlots: 128, framesPerChunk: 40 });
 
   assert.ok(lines.includes(`K=${frameCount}`));
   assert.ok(lines.includes('f=1'));

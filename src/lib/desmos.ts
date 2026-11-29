@@ -5,6 +5,8 @@ import { splitContours } from './trace.ts';
 const LIST_LIMIT = 9800;
 const CHUNK_POINTS = 9000;
 const MAX_FRAMES_PER_DESMOS_CHUNK = 40;
+// Each chunk is its own pair of lists, so fewer frames per chunk means more points per frame.
+const TARGET_POINTS_PER_FRAME = 1200;
 const GAP = 1;
 
 const num = (v: number) => (Number.isNaN(v) ? '0/0' : String(Math.round(v * 100) / 100));
@@ -91,7 +93,7 @@ type Line = { points: Pt[]; length: number };
 const MIN_SLOT = 4;
 const BASE_STEP = 0.8;
 
-export type ClipOptions = { budget: number; maxSlots: number };
+export type ClipOptions = { budget: number; maxSlots: number; framesPerChunk?: number };
 
 /** Pack a clip into X / Y lists with one slot per contour rank; animate by sliding `f` from 1 to K. */
 function packClipChunk(frames: Float32Array[], opts: ClipOptions): { lines: string[]; dropped: number } {
@@ -179,9 +181,12 @@ function packClipChunk(frames: Float32Array[], opts: ClipOptions): { lines: stri
 
 /** Split long clips into separate Desmos lists so every list stays below LIST_LIMIT. */
 export function clipExpressions(frames: Float32Array[], opts: ClipOptions): { lines: string[]; dropped: number } {
-  if (frames.length <= MAX_FRAMES_PER_DESMOS_CHUNK) return packClipChunk(frames, opts);
+  const perChunk =
+    opts.framesPerChunk ??
+    Math.min(MAX_FRAMES_PER_DESMOS_CHUNK, Math.max(1, Math.floor(Math.min(LIST_LIMIT, opts.budget) / TARGET_POINTS_PER_FRAME)));
+  if (frames.length <= perChunk) return packClipChunk(frames, opts);
 
-  const chunkCount = Math.ceil(frames.length / MAX_FRAMES_PER_DESMOS_CHUNK);
+  const chunkCount = Math.ceil(frames.length / perChunk);
   const chunkSize = Math.ceil(frames.length / chunkCount);
   const lines = ['f=1', `K=${frames.length}`];
   let dropped = 0;
