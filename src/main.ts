@@ -349,6 +349,7 @@ async function runConvert() {
       onProgress: (p) => onProgress(p, 'Finding the lines'),
     });
     clip = { frames, traceW, traceH, fps };
+    clipSerial++;
     openPreview();
     showNotice('Your Desmos drawing is ready. Preview it, then copy the formulas into Desmos.');
   } catch (error) {
@@ -402,6 +403,7 @@ function paint() {
 }
 
 let exportCache: { key: string; text: string; note: string } | null = null;
+let clipSerial = 0;
 
 function refreshExport() {
   if (!clip) return;
@@ -409,7 +411,7 @@ function refreshExport() {
   let text: string;
   let note = '';
   if (mode === 'clip') {
-    const key = `clip|${num('budget')}|${num('slots')}|${clip.frames.length}|${clip.traceW}`;
+    const key = `clip|${clipSerial}|${num('budget')}|${num('slots')}|${clip.frames.length}|${clip.traceW}`;
     if (exportCache?.key !== key) {
       const { lines, dropped } = clipExpressions(clip.frames, { budget: num('budget'), maxSlots: num('slots') });
       exportCache = {

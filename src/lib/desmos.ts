@@ -5,7 +5,7 @@ import { splitContours } from './trace.ts';
 const LIST_LIMIT = 9800;
 const CHUNK_POINTS = 9000;
 const MAX_FRAMES_PER_DESMOS_CHUNK = 40;
-const GAP = 2;
+const GAP = 1;
 
 const num = (v: number) => (Number.isNaN(v) ? '0/0' : String(Math.round(v * 100) / 100));
 const list = (values: ArrayLike<number>) => {
@@ -25,7 +25,11 @@ export function frameExpressions(pts: Float32Array): string[] {
   const flush = () => {
     if (xs.length === 0) return;
     const s = group === 0 ? '' : String(group);
-    lines.push(`X_{p${s}}=${list(xs)}`, `Y_{p${s}}=${list(ys)}`, `\\operatorname{polygon}\\left(\\left(X_{p${s}},Y_{p${s}}\\right)\\right)`);
+    // Segment-by-segment parametric (not polygon()): polygon() fills the shape and closes open lines with a bogus edge.
+    const n = xs.length;
+    const seg = (a: string) => `\\left(1-t\\right)${a}_{p${s}}\\left[1...${n - 1}\\right]+t${a}_{p${s}}\\left[2...${n}\\right]`;
+    lines.push(`X_{p${s}}=${list(xs)}`, `Y_{p${s}}=${list(ys)}`);
+    if (n > 1) lines.push(`\\left(${seg('X')},${seg('Y')}\\right)`);
     xs = [];
     ys = [];
     group++;

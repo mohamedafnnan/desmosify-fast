@@ -51,3 +51,15 @@ for (const count of [12, 40, 41, 100, 130]) {
     }
   });
 }
+
+import { frameExpressions } from '../src/lib/desmos.ts';
+
+test('single-frame export draws open lines without polygon fill or closing edge', () => {
+  const pts = new Float32Array([0, 0, 10, 0, 10, 10, NaN, NaN, 20, 20, 30, 30]);
+  const lines = frameExpressions(pts);
+  assert.ok(!lines.some((l) => l.includes('polygon')));
+  assert.equal(lines.length, 3);
+  assert.match(lines[0], /^X_\{p\}=\\left\[0,10,10,0\/0,20,30\\right\]$/);
+  assert.match(lines[2], /X_\{p\}\\left\[1\.\.\.5\\right\]/);
+  assert.match(lines[2], /X_\{p\}\\left\[2\.\.\.6\\right\]/);
+});
